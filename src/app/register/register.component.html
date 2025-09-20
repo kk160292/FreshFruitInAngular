@@ -1,0 +1,257 @@
+<div class="panel panel-default">
+		<div class="panel-heading">
+			<h3 class="panel-title">Register</h3>
+		</div>
+		<div class="panel-body table">
+			<form (ngSubmit)="userForm.valid && onSubmit(user)" name="userForm"
+				novalidate>
+				<div class="row">
+					<div class="col-md-1">
+						<a class="btn btn-primary" (click)="onbackClick()">back</a>
+					</div>
+					<div class="col-md-4">
+						<md-radio-group [(ngModel)]="user.userType"
+							[ngModelOptions]="{standalone: true}"> <md-radio-button
+							class="radio-button" *ngFor="let userType of userTypes"
+							[value]="userType">{{userType}}</md-radio-button> </md-radio-group>
+					</div>
+				</div>
+	
+				<div class="row ffp-mt-10">
+					<div class="col-md-6">
+						<input class="form-control" name="companyName*"
+							[(ngModel)]="user.companyName" placeholder="Company Name"
+							[formControl]="companyrequiredControl" />
+					</div>
+	
+					<div class="col-md-3">
+	
+						<input name="firstName" class="form-control"
+							[(ngModel)]="user.firstName" placeholder="First Name" required
+							[formControl]="firstNamerequiredControl" />
+	
+					</div>
+	
+					<div class="col-md-3">
+	
+	
+						<input name="lastName" class="form-control"
+							[(ngModel)]="user.lastName" placeholder="Last Name" required
+							[formControl]="LastNamerequiredControl" />
+	
+	
+					</div>
+	
+	
+				</div>
+	
+				<br>
+				<div class="row">
+					<div class="col-md-2">
+	
+	
+						<input type="date" class="form-control" name="input"
+							[(ngModel)]="user.dob" placeholder="(Birth Date) dd-MM-yyyy"
+							min="1950-01-01" required />
+	
+	
+	
+					</div>
+	
+					<div class="col-md-3">
+	
+						<md-select placeholder="Country" class="form-control"
+							[(ngModel)]="user.country" [ngModelOptions]="{standalone: true}">
+						<md-option *ngFor="let name of country" [value]="name.country">{{
+						name.country }}</md-option> </md-select>
+	
+					</div>
+					<div class="col-md-3">
+	
+						<input name="city" [(ngModel)]="user.city" class="form-control"
+							placeholder="City" required [ngModelOptions]="{standalone: true}" />
+	
+	
+					</div>
+				</div>
+				<br>
+				<div class="row">
+	
+					<div class="col-md-2">
+							<input name="userName" [(ngModel)]="user.userName"
+							class="form-control" placeholder="User Name" required
+							[ngModelOptions]="{standalone: true}" />
+						
+	
+					</div>
+					<div class="col-md-2">
+							
+											<input type="password" [(ngModel)]="user.password"
+													class="form-control" placeholder="Password" required
+													[ngModelOptions]="{standalone: true}" />
+											</div>
+	
+					<div class="col-md-3">
+	
+						<input name="emailId" [(ngModel)]="user.emailId"
+							class="form-control" placeholder="Email Address" required
+							[ngModelOptions]="{standalone: true}" />
+	
+					</div>
+					<div class="col-md-3">
+	
+						<input name="phoneNumber" [(ngModel)]="user.phoneNumber" type="tel"
+							class="form-control" placeholder="Contact Number"
+							[ngModelOptions]="{standalone: true}" />
+	
+					</div>
+	
+				</div>
+				<br>
+	
+				<div class="row">
+					<div class="col-lg-6">
+					
+								<input name="address" [(ngModel)]="user.address"
+								class="form-control" placeholder="Address" required
+								[ngModelOptions]="{standalone: true}" />
+							
+						
+	
+	
+					</div>
+					<div class="col-md-3">
+							<md-select placeholder="Security Question" class="form-control"
+								[(ngModel)]="user.secretQuestion" required
+								[formControl]="securityQuesControl"> <md-option
+								*ngFor="let name of securityQuestions" [value]="name.variety">{{
+							name.variety }}</md-option> <md-error
+								*ngIf="securityQuesControl.hasError('required')">
+							Security Question <strong>required</strong> </md-error> </md-select>
+		
+						</div>
+		
+						<div class="col-md-3">
+							<input name="secuAns" [(ngModel)]="user.secretAnswer"
+								class="form-control" placeholder="Security Answer" required
+								[formControl]="securityAnsControl" />
+		
+						</div>
+					
+	
+	
+				</div>
+	
+				<br>
+	
+				<div class="row">
+					<div class="col-md-2" *ngIf="user.userType!='Buyer'">
+	
+						<md-select placeholder="Primary Activity" class="form-control"
+							[(ngModel)]="user.primaryActivity"
+							[ngModelOptions]="{standalone: true}"> <md-option
+							*ngFor="let name of primaryActivitySeller" [value]="name">{{
+						name }}</md-option> </md-select>
+	
+					</div>
+					<div class="col-md-2" *ngIf="user.userType=='Buyer'">
+	
+						<md-select placeholder="Primary Activity" class="form-control"
+							[(ngModel)]="user.primaryActivity"
+							[ngModelOptions]="{standalone: true}"> <md-option
+							*ngFor="let name of primaryActivityBuyer" [value]="name">{{
+						name }}</md-option> </md-select>
+	
+	
+					</div>
+					<div class="col-md-2" *ngIf="user.userType!='Buyer'">
+						<md-select placeholder="Operational Year" class="form-control"
+							[(ngModel)]="user.operationSince"
+							[ngModelOptions]="{standalone: true}"> <md-option
+							*ngFor="let year of years" [value]="year">{{year }}</md-option> </md-select>
+					</div>
+					<div class="col-md-2">
+	
+	
+						<input type="text" [(ngModel)]="user.weightIn" class="form-control"
+							placeholder="Weight In" [ngModelOptions]="{standalone: true}" />
+	
+	
+					</div>
+	
+					<div class="col-md-2">
+						<md-select placeholder="Fruit Type" class="form-control"
+							[(ngModel)]="user.typeFruit" [ngModelOptions]="{standalone: true}" (ngModelChange)="onChange($event)">
+						<md-option *ngFor="let name of productlist" [value]="name">{{name}}</md-option>
+						</md-select>
+	
+	
+	
+					</div>
+	
+					<div class="col-md-2">
+	
+						<md-select placeholder="Variety" class="form-control"
+							[(ngModel)]="user.typeFruitVarietyArray"
+							[ngModelOptions]="{standalone: true}" multiple> <md-option
+							*ngFor="let name of variety" [value]="name.variety">{{name.variety
+						}}</md-option> </md-select>
+	
+					</div>
+				</div>
+	
+	
+				<br>
+				<div class="row">
+	
+					<div class="col-lg-6">
+	
+						<input type="text" [(ngModel)]="user.annualOpQuantity"
+							class="form-control"
+							placeholder="Annual Production/Availability (Kg)"
+							[ngModelOptions]="{standalone: true}" />
+	
+					</div>
+	
+					<div class="col-lg-6">
+						<md-select name="ctryProd" placeholder="Country of production "
+							class="form-control" [(ngModel)]="user.countryOfOperationArray"
+							[ngModelOptions]="{standalone: true}" multiple>
+							<md-option
+							*ngFor="let name of country" [value]="name.country">{{
+						name.country }}</md-option> </md-select>
+	
+					</div>
+					
+	
+	
+				</div>
+	
+	
+	
+	
+	
+				<br>
+				<div class="row">
+						<div class="col-lg-6">
+								<md-select placeholder="Current Selling Markets" 
+									class="form-control" [(ngModel)]="user.currentOpCountryArray"
+									[ngModelOptions]="{standalone: true}" multiple> <md-option
+									*ngFor="let name of country" [value]="name.country">{{
+								name.country }}</md-option> </md-select>
+			
+							</div>
+						<div class="col-lg-6">
+								<div class="input-group">
+			
+									<button class="btn btn-primary"
+										[disabled]="!userForm.valid">Save</button>
+									<button class="btn btn-primary navbar-btn ffp-ml-10" type="reset" (click)="onReset()">Reset</button>
+			
+								</div>
+							</div>
+				</div>
+			</form>
+	
+		</div>
+	</div>
